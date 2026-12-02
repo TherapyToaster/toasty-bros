@@ -8,7 +8,7 @@ function pitCv(w, h, fn){ const c = mkCanvas(w, h), x = c.getContext('2d'); fn(x
 function pR(x, c, a, b, w, h){ x.fillStyle = c; x.fillRect(a, b, w, h); }
 function pitOutline(src, col){ // 1px dark outline around opaque pixels (PS1-ish crunchy edge)
   const w = src.width, h = src.height, c = mkCanvas(w, h), x = c.getContext('2d');
-  const d = src.getContext('2d').getImageData(0, 0, w, h).data;
+  const d = readPixels(src).data;
   x.fillStyle = col || '#05030a';
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++){
     if (d[(j * w + i) * 4 + 3]) continue;

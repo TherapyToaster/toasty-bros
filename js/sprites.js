@@ -6,7 +6,9 @@ const PAL = {
   's':'#b9b9c2','P':'#8a3fd1','p':'#5a2390','N':'#2a1a10','n':'#4a2c18','E':'#ff6a00'
 };
 function hexRGB(h){ h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
-function mkCanvas(w, h){ const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function mkCanvas(w, h, fn){ const c = document.createElement('canvas'); c.width = w; c.height = h; if (typeof fn === 'function') fn(c.getContext('2d')); return c; } // v1.1: optional draw callback (World 8/9 art modules pass one)
+// v0.6: read pixels through a throwaway willReadFrequently canvas (no repeated GPU readbacks / console warnings)
+function readPixels(src){ const c = mkCanvas(src.width, src.height), x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(src, 0, 0); return x.getImageData(0, 0, src.width, src.height); }
 function makeSprite(rows, over){
   const pal = Object.assign({}, PAL, over || {});
   const h = rows.length, w = rows[0].length;
@@ -52,6 +54,11 @@ const SM_BODY = {
   walk3: ['..KGCCCCCCCCGK..', '.YKGCcGGGGcCGK..', '.YKGCCCCCCCCGKY.', '...GGGGGGGGGG...', '...KKK...KKK....', '..KKKK...KKKK...'],
   skid:  ['..KGCCCCCCCCGKY.', '..KGCcGGGGcCGKY.', '.YKGCCCCCCCCGK..', '...GGGGGGGGGG...', '....KKK..KKK....', '..KKKK...KKKK...'],
   jump:  ['.YKGCCCCCCCCGKY.', '..KGCcGGGGcCGK..', '...GCCCCCCCCG...', '...GGGGGGGGGG...', '..KKK.....KKK...', '.KKK.......KKKK.'],
+  // v1.3 animation sync: own frames for falling, wall-sliding, the pole climb and the hurt flinch (they used to reuse jump / stand)
+  fall:  ['..KGCCCCCCCCGK..', 'YYKGCcGGGGcCGKYY', '...GCCCCCCCCG...', '...GGGGGGGGGG...', '....KKK..KKK....', '....KKK..KKK....'],
+  wall:  ['..KGCCCCCCCCGKY.', '..KGCcGGGGcCGKY.', '..KGCCCCCCCCGK..', '...GGGGGGGGGG...', '...KKKK..KKK....', '...KKK....KKKK..'],
+  climb: ['.YKGCCCCCCCCGK..', '..KGCcGGGGcCGKY.', '...GCCCCCCCCG...', '...GGGGGGGGGG...', '...KKK..KKK.....', '....KKK..KKK....'],
+  hurt:  ['..KGCCCCCCCCGK..', 'Y.KGCcGGGGcCGK.Y', '.YKGCCCCCCCCGKY.', '...GGGGGGGGGG...', '..KKK......KKK..', '.KK..........KK.'],
 };
 const BIG_TORSO = [
   '...KKKKKKKKKK...',
@@ -240,6 +247,14 @@ function buildTileset(name){
     bridge: tileCanvas(drawBridge),
   };
   if (th.pit && typeof pitTiles === 'function'){ pitTiles(ts, th); ts.pit = true; } // v0.5 World 3: grimy basement trim, coils, outlets, mini fridges
+  if (th.diner && typeof dinerTiles === 'function') dinerTiles(ts, th); // v0.6 World 4: checker floors, chrome counters, stools, booths, grease vats, toaster slots
+  if (th.bumbo && typeof bumboTiles === 'function') bumboTiles(ts, th); // v0.7 World 5: corrugated cardboard, tape, paper shelves, butter goo, Pop-Up Springs
+  if (th.crypt && typeof cryptTiles === 'function') cryptTiles(ts, th); // v0.8 World 6: crypt flagstones, CRT blocks, RGB switch blocks, jam / magma pools
+  if (th.arcade && typeof arcadeTiles === 'function') arcadeTiles(ts, th); // v0.9 World 7: confetti carpet, chrome rails, prize crates, capsule stacks, CRT platforms
+  // World 8 uses theme tile colors (glossy steel / neon speckles); flag the tileset so inFeed() works.
+  if (th.feed) ts.feed = true;
+  if (th.bite) ts.bite = true; // v1.1 World 9: Final Bite (bite.js)
+  if (th.mars) ts.mars = true; // v1.2 World 10: TherapyToaster to Mars (mars.js)
   return (_tilesets[name] = ts);
 }
 // ---------- new enemies ----------
@@ -283,6 +298,13 @@ function buildSprites(){
   const MO = MIMIC.slice(); MO[7] = 'KGWKWKWKWKWKWKGK'; MO[8] = 'KGppppppppppppGK'; MO[9] = 'KGppppppppppppGK'; MO[10] = 'KGKWKWKWKWKWKWGK';
   S.mimic = [makeSprite(MIMIC), makeSprite(MO)]; S.mimicFlip = flipV(S.mimic[0]);
   if (typeof buildToonSprites === 'function'){ S.toon = buildToonSprites(S); S.grand = buildGrandToaster(); }
+  if (typeof buildDinerSprites === 'function') S.diner = buildDinerSprites(); // v0.6 World 4
+  if (typeof buildBumboSprites === 'function') S.bumbo = buildBumboSprites(); // v0.7 World 5
+  if (typeof buildCryptSprites === 'function') S.crypt = buildCryptSprites(); // v0.8 World 6
+  if (typeof buildArcadeSprites === 'function') S.arcade = buildArcadeSprites(); // v0.9 World 7
+  if (typeof buildFeedSprites === 'function') S.feed = buildFeedSprites(); // v1.0 World 8
+  if (typeof buildBiteSprites === 'function') S.bite = buildBiteSprites(); // v1.1 World 9
+  if (typeof buildMarsSprites === 'function') S.mars = buildMarsSprites(); // v1.2 World 10
   if (typeof buildPitSprites === 'function'){ S.pit = buildPitSprites(); S.debtTable = buildDebtTable(false); S.debtTableBurnt = buildDebtTable(true); }
   return S;
 }
