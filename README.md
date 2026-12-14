@@ -1,4 +1,4 @@
-# Mr. Toasty: Toasty Bros — Worlds 1-10 (v1.4 MENU, LEVEL SELECT, BOSS RUSH, HARD MODE, SPEEDRUN TIMER)
+# Mr. Toasty: Toasty Bros — Worlds 1-10 (v1.4.1 POLISH PASS)
 Original platformer by Coty Lake. SMB is a mechanics reference only; all art, audio, names and layouts are original and
 procedural (pixel arrays + canvas + WebAudio). No external assets, no CDN, no build step. Jam is grape purple.
 
@@ -14,6 +14,24 @@ Open `index.html` directly (file:// works), or `python3 -m http.server` in this 
 - Save: `localStorage['toastyBros.save.v1']` = { furthest, hi, worldsCleared, unlocked, startBro, beaten, beatenCount, beatenBro, v1.4: clr, best,
   runBest, rushBest, darkFound, opts { music, sfx, shake, timer, hard } } (older saves load fine;
   `beaten` is set by the post-credits THANKS FOR PLAYING screen, and the title shows GAME BEATEN!).
+
+## v1.4.1 POLISH PASS
+A play-through and screenshot review of every level (1-1 to 10-4 plus the Dark Side), every menu and every mode, at desktop,
+iPhone landscape and portrait sizes. Small fixes only:
+- **2-2 under-pier freeze (autopilot):** the `?autoplay` pilot's wall scan walked up a column past the right edge of the
+  under-pier area, where everything counts as solid, and never stopped. The scan now stops at the top row. 2-2 clears again.
+- **Signs cut off at the left edge:** about 20 level signs near the start (2-1, 4-1, 4-2, 4-3, 5-1..5-3, 6-3, 7-1, 7-3, 7-4,
+  8-1..8-4, 9-1..9-4, 10-1) ran off the left of the screen when the level began, e.g. 4-3 showed "-DOWN CARDS WONT HOLD YOU".
+  While the camera is at the start, a sign that would be clipped is nudged right just enough to fit.
+- **4-4 sign overlap:** "REPAIRS: NO REFUNDS" sat on top of the workshop's background poster (NO REFUNDS / NO RERUNS / NO SIGNAL).
+  It moved up two rows onto the shelf.
+- **World 10 comms overlap:** ACID's comms box was drawn under the level title plaque at the World 10 starts (and the Dark Side),
+  so the line was half hidden. The comms box now waits until the plaque leaves, and its timer is held meanwhile.
+- **Typos:** "WONT" -> "WON'T" (4-3 sign), wall poster "ITS ART" -> "IT'S ART" and tag "DONT LICK" -> "DON'T LICK" (World 5 pit art).
+- Known, left for Coty: the 8-4 sign "FAT COTY IS CRAVING. FEED HIM. DO NOT FILL HIM UP." is wider than the 256 px screen, so it
+  can't fit whole.
+
+- **Tests (v1.4.1): 18 suites, 942 / 942 green.** Counts: game 27, health 22, mobile 119, truck 28, bro 50, anim 32, w1 49, w2 42, w3 42, w4 52, w5 57, w6 61, w7 79, w8 38, w9 57, w10 83, menu 62, modes 42. Added a small `favicon.ico` so browsers stop logging a 404 for `/favicon.ico`.
 
 ## v1.4 MENU, LEVEL SELECT, BOSS RUSH, HARD MODE, SPEEDRUN TIMER
 - **New title menu.** The logo wobbles, the freed bros parade across, and 1-1 scrolls behind. There are 7 tiles: STORY, LEVEL SELECT,

@@ -151,7 +151,7 @@ function pitLayers(kind, L, layer){
     L.mid = layer((x) => {
       pitTag(x, 'TOASTY', 14, 120, PIT.Y, 2, true); pitTag(x, 'PIT', 150, 96, PIT.M, 3, true); pitTag(x, 'CRUMBS', 250, 140, PIT.C, 2, true); pitTag(x, 'BREADLORD', 360, 104, PIT.R, 1, true);
       pitPoster(x, 86, 66, 60, 32, ['FEED', 'THE', 'BREADLORD'], '#f4efe0', '#3a1a2a');
-      pitPoster(x, 300, 66, 52, 22, ['ITS ART', 'THERAPY'], PIT.M, '#05030a');
+      pitPoster(x, 300, 66, 52, 22, ['IT\'S ART', 'THERAPY'], PIT.M, '#05030a');
       pitPoster(x, 440, 80, 50, 22, ['FEED THE', 'BREADLORD'], PIT.Y, '#05030a');
       // skull + toast stencils
       for (const [sx, sy, c] of [[70, 160, PIT.L], [220, 76, PIT.C], [420, 150, PIT.M]]){ pR(x, c, sx, sy, 10, 8); pR(x, '#17131c', sx + 2, sy + 3, 2, 2); pR(x, '#17131c', sx + 6, sy + 3, 2, 2); pR(x, c, sx + 2, sy + 8, 6, 2); }
@@ -172,7 +172,7 @@ function pitLayers(kind, L, layer){
     L.mid = layer((x, r) => {
       for (let i = 0; i < 512; i += 64){ pR(x, '#1a1418', i + 20, 0, 6, 240); pR(x, '#2a2228', i + 20, 0, 1, 240); }
       for (let i = 0; i < 7; i++){ const X = (r() * 480) | 0, Y = 50 + ((r() * 120) | 0); pR(x, '#05030a', X, Y, 18, 12); pR(x, '#2a2232', X + 1, Y + 1, 16, 10); pR(x, i % 2 ? PIT.C : PIT.O, X + 3, Y + 3, 3, 2); pR(x, '#5a5068', X + 9, Y + 3, 6, 6); }
-      pitTag(x, 'DONT LICK', 40, 200, PIT.O, 1, false); pitTag(x, 'TOASTY', 300, 40, PIT.Y, 1, true);
+      pitTag(x, 'DON\'T LICK', 40, 200, PIT.O, 1, false); pitTag(x, 'TOASTY', 300, 40, PIT.Y, 1, true);
     });
   } else if (kind === 'reels'){
     L.far = layer((x, r) => {

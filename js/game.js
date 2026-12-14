@@ -4507,7 +4507,7 @@ function marsUpdate(){
     if (G.mode !== 'rush'){ const t = (G.lvT || 0) - (G.darkT0 || 0), c = save.clr.dark || (save.clr.dark = {}); c.n = 1; if (G.hard) c.h = 1; const nb = !save.best.dark || t < save.best.dark; if (nb) save.best.dark = t; writeSave(); // v1.4 records
       if (G.mode === 'single' && G.single === 'dark'){ G.result = { kind: 'level', id: 'dark', title: 'DARK SIDE CLEAR!', t, best: save.best.dark, nb, hard: !!G.hard }; G.modeEndT = 110; } } }
   if (lv.comms && (P.ctrl === 'normal' || P.ctrl === 'truck')) for (const c of lv.comms){ if (!c.done && P.x >= c.tx * TS){ c.done = true; G.comm = { text: c.text, t: 0 }; G.comms = (G.comms || 0) + 1; A.sfx('beep10'); } }
-  if (G.comm){ G.comm.t++; if (G.comm.t > 220) G.comm = null; }
+  if (G.comm && !(G.levelCard && G.levelCard.t < 100)){ G.comm.t++; if (G.comm.t > 220) G.comm = null; } // v1.4.1: hold ACID's line while the level title plaque is up (they overlapped at the World 10 starts)
   // booster separation (10-3)
   const s = lv.sep;
   if (s){
@@ -4588,7 +4588,7 @@ function drawMarsHud(){
   if (!P || !LV || LV.world !== 10 || G.state !== 'play' && G.state !== 'dying') return;
   // ACID comms box (portrait + line)
   const c = G.comm;
-  if (c){
+  if (c && !(G.levelCard && G.levelCard.t < 100)){ // v1.4.1: not drawn under the level title plaque
     const y = 26, slide = Math.min(0, -30 + c.t * 4);
     g.fillStyle = M10.BG; g.fillRect(4, y + slide, 248, 22); g.fillStyle = M10.STEEL; g.fillRect(5, y + 1 + slide, 246, 20); g.fillStyle = M10.GOLD; g.fillRect(5, y + 1 + slide, 246, 1);
     const img = (typeof broFrame === 'function') ? broFrame('acid', 'stand') : null; if (img){ g.save(); g.beginPath(); g.rect(7, y + 3 + slide, 18, 17); g.clip(); g.drawImage(img, 8, y + 3 + slide); g.restore(); }
@@ -5924,7 +5924,10 @@ function drawPipes(){
 function drawSigns(){
   for (const s of lv.signs){
     const X = Math.round(s.tx * TS - camX); if (X < -100 || X > W + 20) continue;
-    drawTextC(g, s.text, X + 8, s.ty * TS, s.color || '#FFD400', 1, '#000');
+    let cx = X + 8;
+    // v1.4.1: signs near the left edge used to run off the screen at the level start; nudge them right while the camera is at the start
+    if (camX < TS){ const half = textWidth(s.text) / 2; if (cx - half < 2) cx = Math.ceil(half) + 2; }
+    drawTextC(g, s.text, cx, s.ty * TS, s.color || '#FFD400', 1, '#000');
   }
 }
 function drawPlats(){
@@ -7035,7 +7038,7 @@ function botNav(){
   // walls / steps ahead
   for (let d = 2; d <= 40; d += 3){
     const tx = Math.floor((fx + d) / TS);
-    for (let k = 0; k < Math.ceil(p.h / TS) + 1; k++) if (isSolid(tx, feetRow - k)){ let y = feetRow - k; while (isSolid(tx, y - 1)) y--; const hgt = feetRow + 1 - y; if (d <= 12 + hgt * 9) want = true; }
+    for (let k = 0; k < Math.ceil(p.h / TS) + 1; k++) if (isSolid(tx, feetRow - k)){ let y = feetRow - k; while (y > 0 && isSolid(tx, y - 1)) y--; const hgt = feetRow + 1 - y; if (d <= 12 + hgt * 9) want = true; }
   }
   // gaps / acid ahead
   let edgeWait = false, leap = false;

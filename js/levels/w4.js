@@ -49,7 +49,7 @@ LEVELS['4-2'] = { id: '4-2', world: 4, num: 2, name: 'KITCHEN + GREASE TRAP', ti
 LEVELS['4-3'] = { id: '4-3', world: 4, num: 3, name: 'THE LAST BOOTH', time: 300, music: 'w4_booth', start: { area: 'main', tx: 3 }, checkpoint: 86,
   build(){
     const W = 214, main = newArea('main', W, 'booth'), T = areaTools(main);
-    T.ground(0, 30); T.sign(4, 7, 'FACE-DOWN CARDS WONT HOLD YOU', '#ff37cf'); T.decor('lamp', 10, 1, { lit: true });
+    T.ground(0, 30); T.sign(4, 7, "FACE-DOWN CARDS WON'T HOLD YOU", '#ff37cf'); T.decor('lamp', 10, 1, { lit: true });
     T.en('knight', 18); T.en('slice', 26);
     T.card(32, 11, 40, 300, 210); T.card(35, 11, 0, 300, 210);
     T.ground(38, 75); T.q(46, 9, 'jam'); T.en('bagel', 50, 8); T.en('knight', 56); T.en('knight', 59); T.en('cook', 68); T.cage(72);
@@ -68,7 +68,7 @@ LEVELS['4-4'] = { id: '4-4', world: 4, num: 4, name: "THE REPAIRMAN'S SHOP", tim
   build(){
     const W = 226, main = newArea('main', W, 'repair'), T = areaTools(main);
     T.fill(0, W - 1, 0, 2, 'G');
-    T.ground(0, 40); T.sign(5, 9, 'REPAIRS: NO REFUNDS', '#ffd400'); T.decor('crts', 9, 13, { n: 3 }); T.en('knight', 16); T.en('slice', 24); T.toaster(30, 12, 200, 0); T.en('ghost', 36, 8);
+    T.ground(0, 40); T.sign(5, 6, 'REPAIRS: NO REFUNDS', '#ffd400'); T.decor('crts', 9, 13, { n: 3 }); T.en('knight', 16); T.en('slice', 24); T.toaster(30, 12, 200, 0); T.en('ghost', 36, 8);
     T.decor('bench', 18, 13);
     T.ground(44, 105); T.en('cook', 50); T.en('bagel', 58, 8); T.en('rat', 62); T.q(66, 9, 'jam'); T.decor('crts', 70, 13, { n: 4 }); T.en('crouton', 74);
     T.card(80, 11, 0, 300, 200, 3); T.ground(82, 105); T.set(78, 13, '.'); T.set(79, 13, '.'); T.set(78, 14, '.'); T.set(79, 14, '.'); T.set(80, 13, '.'); T.set(81, 13, '.'); T.set(80, 14, '.'); T.set(81, 14, '.');
