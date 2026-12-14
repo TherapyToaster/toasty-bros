@@ -68,7 +68,7 @@ LEVELS['8-4'] = { id: '8-4', world: 8, num: 4, name: 'TOO FULL! BOOTH', time: 30
   build(){
     const W = 232, main = newArea('main', W, 'feedbooth'), T = areaTools(main);
     T.fill(0, W - 1, 0, 1, 'G'); T.ground(0, W - 1);
-    T.sign(5, 7, 'FAT COTY IS CRAVING. FEED HIM. DO NOT FILL HIM UP.', '#ff3d9a');
+    T.sign(5, 7, 'FAT COTY IS CRAVING. FEED HIM.', '#ff3d9a'); T.sign(5, 8, 'DO NOT FILL HIM UP.', '#ff3d9a'); // v1.4.2: two lines so the sign fits the 256 px screen
     T.decor('neon8', 2, 3, { text: 'TOO FULL!' }); T.decor('ledring', 16, 2); T.en('spest', 16); T.q(20, 9, 'jam'); T.en('spest', 24);
     T.goo(30, 33, 13); T.crave(38, 9, 'pizza'); T.cage(42); T.tank(46); T.cool(50, 56, 13, 20); T.en('spest', 60);
     T.decor('counter8', 66, 12, { w: 36 }); T.br(72, 9); T.q(73, 9, 'power'); T.br(74, 9); T.cage(80); T.en('spest', 86);

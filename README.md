@@ -1,4 +1,4 @@
-# Mr. Toasty: Toasty Bros — Worlds 1-10 (v1.4.1 POLISH PASS)
+# Mr. Toasty: Toasty Bros — Worlds 1-10 (v1.4.2 TWO-LINE 8-4 SIGN)
 Original platformer by Coty Lake. SMB is a mechanics reference only; all art, audio, names and layouts are original and
 procedural (pixel arrays + canvas + WebAudio). No external assets, no CDN, no build step. Jam is grape purple.
 
@@ -14,6 +14,12 @@ Open `index.html` directly (file:// works), or `python3 -m http.server` in this 
 - Save: `localStorage['toastyBros.save.v1']` = { furthest, hi, worldsCleared, unlocked, startBro, beaten, beatenCount, beatenBro, v1.4: clr, best,
   runBest, rushBest, darkFound, opts { music, sfx, shake, timer, hard } } (older saves load fine;
   `beaten` is set by the post-credits THANKS FOR PLAYING screen, and the title shows GAME BEATEN!).
+
+## v1.4.2 TWO-LINE 8-4 SIGN
+- The 8-4 start sign "FAT COTY IS CRAVING. FEED HIM. DO NOT FILL HIM UP." was wider than the 256 px screen. It is now two
+  signs, one per line: "FAT COTY IS CRAVING. FEED HIM." (row 7) and "DO NOT FILL HIM UP." (row 8). Both fit with room to
+  spare and sit in open space, clear of the HUD, tiles and the boss arena. Checked at desktop size and iPhone landscape.
+- Tests: test_w8 38/38, test_game 27/27, test_mobile 119/119.
 
 ## v1.4.1 POLISH PASS
 A play-through and screenshot review of every level (1-1 to 10-4 plus the Dark Side), every menu and every mode, at desktop,
